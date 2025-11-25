@@ -1,6 +1,6 @@
-# Route Planner
+# Mapping Around
 
-A React + Vite starter that helps athletes design running, cycling, or walking routes with Mapbox. Drop waypoints to draw a polyline, measure distance with Turf.js, and manage the route metadata from the side panel.
+Mapping Around is a React + Vite starter that helps athletes design running, cycling, or walking routes with Mapbox. Drop waypoints to draw a polyline, measure distance with Turf.js, and manage the route metadata from the side panel. This codebase was moved out of the `cdegange/cdegange` profile repository into its own dedicated project space.
 
 ## Features
 - 📍 Click-to-add waypoints with automatic line + point layers.
