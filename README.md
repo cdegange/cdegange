@@ -1,31 +1,46 @@
-### CHAD DEGANGE
-<p>Software Engineer at <a href="https://www.codesmith.io//">Codesmith!.</a></p>
+# Route Planner
 
-<img width="760" alt="Screen Shot 2021-12-05 at 2 47 51 PM" src="https://github.com/cdegange/cdegange/assets/41452531/7d148b2e-6e5a-40a6-949e-0973b047b60b">
+A React + Vite starter that helps athletes design running, cycling, or walking routes with Mapbox. Drop waypoints to draw a polyline, measure distance with Turf.js, and manage the route metadata from the side panel.
 
-## Contact Me
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:chaddegange@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/chaddegange)
+## Features
+- 📍 Click-to-add waypoints with automatic line + point layers.
+- 🧭 Distance calculations powered by Turf.js for accurate multi-point routes.
+- 🚴 Switchable activity types (running, cycling, walking) and editable route names.
+- 🧭 Fit-to-bounds logic keeps the full route in view as you add points.
+- ♻️ Undo and clear controls to refine the path.
 
-## My Languages
-![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white)
-![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=for-the-badge&logo=react-router&logoColor=white)
-![Redux](https://img.shields.io/badge/redux-%23593d88.svg?style=for-the-badge&logo=redux&logoColor=white)
-![Yarn](https://img.shields.io/badge/yarn-%232C8EBB.svg?style=for-the-badge&logo=yarn&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
-![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white)
-![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)
-![NPM](https://img.shields.io/badge/NPM-%23CB3837.svg?style=for-the-badge&logo=npm&logoColor=white)
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+## Getting started
+1. Install dependencies (Node 18+ recommended):
+   ```bash
+   npm install
+   ```
+2. Copy the environment template and add your Mapbox token:
+   ```bash
+   cp .env.example .env
+   # then edit .env to set VITE_MAPBOX_TOKEN
+   ```
+3. Run the dev server:
+   ```bash
+   npm run dev
+   ```
 
+## Tech stack
+- [React 18](https://react.dev/) with functional components and hooks
+- [Vite](https://vitejs.dev/) for fast local builds
+- [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) for vector maps and layers
+- [Turf.js](https://turfjs.org/) for distance calculations
 
+## Project structure
+```
+├── src
+│   ├── components      # Map and sidebar UI
+│   ├── hooks           # Route state + derived data
+│   ├── styles          # Global styling
+│   └── types           # Shared TypeScript types
+├── public              # Static assets
+└── .env.example        # Mapbox token placeholder
+```
 
-
-<!--
-**cdegange/cdegange** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-
-![Screen Shot 2023-07-24 at 6 46 08 PM](https://github.com/cdegange/cdegange/assets/41452531/7d148b2e-6e5a-40a6-949e-0973b047b60b)
+## Notes
+- The map requires a valid Mapbox access token with style/tile permissions. Without it, the UI will render but the map will show a helpful error state.
+- Distance is reported in kilometers; tweak the Turf `units` option in `useRoutePlanner` if you prefer miles.
